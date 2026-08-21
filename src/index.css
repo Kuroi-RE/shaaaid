@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Theme tokens — light & dark. Purple is the primary/brand color.
+   We expose semantic CSS variables so components stay theme-agnostic.
+--------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    --bg: 250 250 252;          /* page background        */
+    --bg-elevated: 255 255 255; /* cards / surfaces       */
+    --bg-subtle: 244 244 248;   /* hover / muted surfaces */
+    --border: 228 228 236;
+    --text: 24 24 30;
+    --text-muted: 100 100 115;
+    --brand: 124 58 237;        /* purple-600 */
+    --brand-contrast: 255 255 255;
+  }
+
+  .dark {
+    --bg: 12 12 16;
+    --bg-elevated: 22 22 30;
+    --bg-subtle: 32 32 42;
+    --border: 42 42 55;
+    --text: 240 240 245;
+    --text-muted: 150 150 165;
+    --brand: 167 139 250;       /* purple-400 — pops on dark */
+    --brand-contrast: 18 18 24;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply antialiased;
+    background-color: rgb(var(--bg));
+    color: rgb(var(--text));
+    font-feature-settings: 'cv11', 'ss01';
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--border));
+    border-radius: 9999px;
+    border: 2px solid rgb(var(--bg));
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--brand) / 0.6);
+  }
+}
+
+@layer components {
+  .surface {
+    background-color: rgb(var(--bg-elevated));
+    border: 1px solid rgb(var(--border));
+  }
+
+  .text-muted {
+    color: rgb(var(--text-muted));
+  }
+
+  .btn-icon {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors;
+    color: rgb(var(--text));
+  }
+  .btn-icon:hover {
+    background-color: rgb(var(--bg-subtle));
+  }
+
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+    --tw-ring-color: rgb(var(--brand));
+    --tw-ring-offset-color: rgb(var(--bg));
+  }
+}
+
+/* Image fade-in when loaded */
+.img-fade {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.img-fade.is-loaded {
+  opacity: 1;
+}

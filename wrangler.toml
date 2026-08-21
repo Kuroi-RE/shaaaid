@@ -1,0 +1,23 @@
+# Cloudflare Worker — listing API for the photos gallery.
+# Deploy with:  npm run worker:deploy   (or: npx wrangler deploy)
+
+name = "photos-sharam-api"
+main = "worker/src/index.js"
+compatibility_date = "2024-09-23"
+
+# Bind the R2 bucket "photos" to env.PHOTOS
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "photos"
+# wrangler dev requires a preview bucket. For a read-only gallery it's safe to
+# reuse the same bucket so local dev shows real data.
+preview_bucket_name = "photos"
+
+# Route the Worker so the frontend can call same-origin /api/*.
+# Point photos.sharam.id/api/* at this Worker (adjust zone as needed).
+# [[routes]]
+# pattern = "photos.sharam.id/api/*"
+# zone_name = "sharam.id"
+
+[observability]
+enabled = true
